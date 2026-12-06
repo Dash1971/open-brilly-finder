@@ -15,6 +15,23 @@ Inputs are three positions (before the opponent's last move if there was one, be
 
 The score is a model output, not a calibrated probability.
 
+## Known limitation: opening theory
+
+Mute Exchange has no notion of opening theory, so it can award Brilliant to well-known opening sacrifices. Chess.com labels those moves **Book**, and a Book move is never Brilliant.
+
+| Line | Move | Score (Stockfish 18, depth 12 / 22–23) |
+| --- | --- | ---: |
+| Fried Liver Attack: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 d5 5.exd5 Nxd5 | 6.Nxf7 | 0.97 / 0.93 |
+| Four Knights, fork trick: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 | 4...Nxe4 | 0.91 / 0.86 |
+
+Both clear the 0.8193 cutoff. The fork trick is also not a real sacrifice: after 5.Nxe4 d5 the pawn forks bishop and knight and Black wins the piece back. The offer features only look for a recapture on the same square or a direct threat, so they miss a regain by a pawn fork.
+
+**It did not affect the published results.** None of the model's awards in the 1,000 Witty_Alien test games falls inside opening theory as defined below. Titled players rarely play these lines; the problem shows up in lower-rated games.
+
+**Recommended rule for implementations.** Before scoring, treat a move as Book when it is at or before the last ply whose position is a named opening in the [Lichess opening list](https://github.com/lichess-org/chess-openings) (CC0). Check the whole game, not just the position after the move: the position after 4...Nxe4 is not named, but the position after 5...d5 is. Across the 7,019 games of the seven gallery accounts, this rule covers 18,616 of those accounts' own moves. None of them is a Chess.com Brilliant, in the gallery or in the 1,005 fresh reviews; 2,375 of them are labeled Book in those reviews.
+
+The published model and its measured results do not include this rule.
+
 ## Files
 
 | File | What it is |

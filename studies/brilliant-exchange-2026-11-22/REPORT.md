@@ -137,6 +137,7 @@ Only Mute Selective and Mute Exchange were measured on these 337 games. Earlier 
 - **Engine.** The model learned from Stockfish 18 research searches and was tested on Mute Chess's saved Stockfish 19 Fast output. It has never seen Stockfish 19 evidence in training, and it has not been tried in a live browser.
 - **One kind of player.** Every account is a titled player. Chess.com is more generous to lower-rated players and we have no data on how.
 - **Not a clean-room test.** The 337 games were held out of training, but we studied statistics that included this account while designing the features, and other games by the same account are in the training set.
+- **Opening theory.** The model can award Brilliant to known opening sacrifices such as the Fried Liver's 6.Nxf7, which Chess.com labels Book. It did not affect the results here; see the [known limitation and recommended rule](README.md#known-limitation-opening-theory).
 - **The gallery moves.** In the 1,005 re-reviewed games, 60 of 1,170 gallery Brilliants are not Brilliant in Chess.com's review today, and 84 of today's 1,194 are not in the gallery.
 
 ## Future research
