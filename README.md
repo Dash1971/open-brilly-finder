@@ -1,10 +1,25 @@
 # Open Brilly Finder
 
-**An open classifier that recognizes more than 70% of Chess.com's Brilliant moves in games it never trained on.**
+**Open Brilly Finder studies how to recognize the sacrifices that earn a Brilliant (!!) on Chess.com.** Mobile Maia and Mute Chess use Mute Exchange. We also publish a separate candidate for master-level games.
 
-Brilliant badges make finding a great chess idea more fun. We collected Chess.com's own Game Review of a thousand games, worked out what the badge requires, and built **Mute Exchange**: one simple test for a real piece offer, then a small trained model that decides which offers earn the badge.
+| Model | Status | Research and code |
+| --- | --- | --- |
+| **Mute Exchange** | Current production model in both apps | [Illustrated report](studies/brilliant-exchange-2026-11-22/REPORT.md) · [Model and implementation](studies/brilliant-exchange-2026-11-22/README.md) |
+| **Master 19** | Research candidate for moves by players rated 2400 or higher | [Illustrated report](studies/master-19/REPORT.md) · [Model and reproduction](studies/master-19/README.md) · [Integration plan](studies/master-19/INTEGRATION.md) |
 
-## Results at a glance
+## Master 19 · Research candidate
+
+What if a player offers a rook, the opponent declines, and the next move leaves the rook on offer? [See an example from a master game](studies/master-19/REPORT.md#one-rook-two-brilliants).
+
+On the **same 1,073 gallery Brilliants** from seven players, Master 19 recognized **883 (82.3%)** and Mute Exchange recognized **770 (71.8%)**. In a separate sample of 150 rated blitz games, Master 19 recorded **38 matches and 10 false positives** against **34 and 13** for Mute Exchange. The gallery was reused during development. The independent sample is small.
+
+Master 19 is a possible replacement that needs further testing and integration work. Both apps still use Mute Exchange. The original production study below used different games and engine settings.
+
+## Mute Exchange · Production model
+
+We collected Chess.com Game Reviews for more than a thousand games and built a classifier that tests for a real piece offer, then uses a small trained model to decide which offers earn a badge.
+
+### Results at a glance
 
 ![Mute Exchange finds 300 of 416 Brilliants against 259 for Mute Selective, with 19 and 15 badges outside the gallery.](studies/brilliant-exchange-2026-11-22/figures/results.png)
 
@@ -14,9 +29,9 @@ Of the 19 badges outside the gallery, 7 are Brilliants when Chess.com reviews th
 
 Both classifiers were scored on Mute Chess's own Stockfish 19 Fast review output for these games. This is a measured result for one titled player's games, not a promise for every player or setting.
 
-**[Read the illustrated research report →](studies/brilliant-exchange-2026-11-22/REPORT.md)**
+**[Read the Mute Exchange research report →](studies/brilliant-exchange-2026-11-22/REPORT.md)**
 
-## How it works
+### How it works
 
 First, a chess test: after the move, can the opponent capture a knight, bishop, rook or queen and come out at least two points ahead on that square? That covers 8,290 of the 8,295 Brilliants we collected.
 
@@ -24,14 +39,14 @@ Then a model trained on **33,037 labeled moves** scores the offer. It looks at w
 
 The model is a set of small decision trees. It runs **locally in the browser as ordinary JavaScript**. Training happens ahead of time; it does not learn during play or call a remote service. The code and trained weights are open.
 
-## What we learned about Chess.com's badge
+### What we learned about Chess.com's badge
 
 - A Brilliant is always the move Chess.com's engine liked best. Nearly best never counts.
 - It always offers a piece, and almost never leaves the mover worse off.
 - A piece moved into danger that cannot be won straight back is Brilliant 93% of the time. A piece merely left hanging behind a bigger threat almost never is.
 - Chess.com's engine and Stockfish often prefer different moves. That, more than anything, limits how closely an open classifier can follow.
 
-## Get the data and code
+### Get the data and code
 
 - **[Chess.com review labels for 77,696 moves](studies/brilliant-exchange-2026-11-22/data/chesscom-review-moves.csv.gz)**: class, evaluation and preferred move
 - **[Annotated PGN](https://raw.githubusercontent.com/Dash1971/open-brilly-finder/main/studies/brilliant-selective-2026-11-06/data/seven-accounts-last-12-months-chesscom-brilliants.pgn)**: 7,019 games and 8,298 gallery Brilliants across seven accounts
@@ -41,9 +56,9 @@ The model is a set of small decision trees. It runs **locally in the browser as 
 
 ## What comes next
 
-Learn from lower-rated players, where Chess.com is more generous and we have no data yet. Find a cheap way to predict Chess.com's preferred move. Train on Mute Chess's own engine output as well as testing on it.
+Test Master 19 with more independent players and each app’s own review settings. Measure the extra analysis time, memory and battery use on devices before deciding whether to switch. [See the integration plan for both apps](studies/master-19/INTEGRATION.md).
 
-This repository publishes the research and implementation used to inform [Mute Chess](https://github.com/Dash1971/mute-chess). App releases are managed there.
+App releases are managed separately in [Mobile Maia](https://github.com/Dash1971/maia-chess-android) and [Mute Chess](https://github.com/Dash1971/mute-chess).
 
 ## Credits
 

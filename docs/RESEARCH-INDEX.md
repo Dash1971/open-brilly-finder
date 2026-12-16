@@ -1,5 +1,11 @@
 # Research evidence
 
+## Master 19 · Research candidate
+
+Read the [Master 19 report](../studies/master-19/REPORT.md) for the paired master-level study. The [reproduction guide](../studies/master-19/README.md) includes the weights, a refit from the ordered training data and a replay of both classifiers. See [methods and data](../studies/master-19/METHODS.md) for sample boundaries and [integration](../studies/master-19/INTEGRATION.md) for the remaining work in both apps.
+
+## Mute Exchange · Production model
+
 Start with the **[illustrated report](../studies/brilliant-exchange-2026-11-22/REPORT.md)** for what Mute Exchange achieves and how it works.
 
 | What you need | Where to find it |

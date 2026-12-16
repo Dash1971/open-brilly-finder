@@ -1,0 +1,68 @@
+{
+  "games": 450,
+  "candidates": 1206,
+  "score_or_award_changes": 0,
+  "unseen": {
+    "games": 150,
+    "hits": 38,
+    "false_positives": 10
+  },
+  "development1": {
+    "games": 150,
+    "hits": 26,
+    "false_positives": 6
+  },
+  "development2": {
+    "games": 150,
+    "hits": 22,
+    "false_positives": 3
+  },
+  "optimized": {
+    "deep_calls": 3785,
+    "nodes": 277899000,
+    "repeat": 0,
+    "fast_calls": 240
+  },
+  "gallery": {
+    "games": 941,
+    "players": 7,
+    "moves": 2214,
+    "labels": 1073,
+    "old_hits": 883,
+    "fast_hits": 883,
+    "score_changes": 0,
+    "award_changes": 0
+  },
+  "model_memory": {
+    "trees": 4035,
+    "nodes": 172791,
+    "expanded": {
+      "retained": 16413715,
+      "peak": 18182689,
+      "median_seconds": 0.05876766698202118
+    },
+    "compact": {
+      "retained": 2143272,
+      "peak": 4218247,
+      "median_seconds": 0.034772499988321215
+    }
+  },
+  "weights": {
+    "uncompressed": 1724226,
+    "gzip": 1153778
+  },
+  "frozen_timing": {
+    "n": 25,
+    "wall": 0.795748583402019,
+    "extra": 0.7437260733218864,
+    "search_time_sum": 0.7079005851480179,
+    "nodes": 20364000
+  },
+  "fast_timing": {
+    "n": 25,
+    "wall": 0.5081589699885808,
+    "extra": 0.45436704002786427,
+    "search_time_sum": 0.7578043588832952,
+    "nodes": 20364000
+  }
+}
