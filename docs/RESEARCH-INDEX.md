@@ -1,5 +1,7 @@
 # Research evidence
 
+[Research datasets](../data/README.md) · [Master 19 archive](../data/master-19/README.md) · [Independent refits and checksums](REPRODUCIBILITY.md)
+
 ## Master 19 · Research candidate
 
 Read the [Master 19 report](../studies/master-19/REPORT.md) for the paired master-level study. The [reproduction guide](../studies/master-19/README.md) includes the weights, a refit from the ordered training data and a replay of both classifiers. See [methods and data](../studies/master-19/METHODS.md) for sample boundaries and [integration](../studies/master-19/INTEGRATION.md) for the remaining work in both apps.

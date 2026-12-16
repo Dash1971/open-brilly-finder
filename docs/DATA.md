@@ -1,5 +1,9 @@
 # Data guide
 
+## Master 19
+
+The [Master 19 dataset](../data/master-19/README.md) adds 124,660 gallery-side moves and 43,846 sampled moves with separate fields for gallery membership, saved Brilliant checks and detector decisions. The [dataset index](../data/README.md) links the original collections. See [rebuild instructions](REPRODUCIBILITY.md) for the tested training commands.
+
 ## Annotated games
 
 The [combined PGN](../studies/brilliant-selective-2026-11-06/data/seven-accounts-last-12-months-chesscom-brilliants.pgn) contains **7,019 unique games, 8,298 Brilliant annotations and 522,053 mainline moves**, with original clocks and full history.

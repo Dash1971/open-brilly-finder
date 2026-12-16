@@ -58,3 +58,7 @@ python3 tools/infer_saved_features.py --model selective20261106 --case-key 10068
 ```
 
 The first command recounts every saved development and Witty test move. The second evaluates the frozen 128-tree model at 0.83 using one of the 6,293 saved feature cases. It remains saved-feature inference, not a new independent test or an engine run. All earlier model options and commands retain their original behavior.
+
+## Refit the published forests
+
+The [refit guide](../docs/REPRODUCIBILITY.md) covers the separate dependencies for Mute Exchange, Mute Selective and the two earlier classifiers. The refits compare newly trained models byte for byte with their published JSON.

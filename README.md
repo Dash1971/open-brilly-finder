@@ -7,6 +7,8 @@
 | **Mute Exchange** | Current production model in both apps | [Illustrated report](studies/brilliant-exchange-2026-11-22/REPORT.md) · [Model and implementation](studies/brilliant-exchange-2026-11-22/README.md) |
 | **Master 19** | Research candidate for moves by players rated 2400 or higher | [Illustrated report](studies/master-19/REPORT.md) · [Model and reproduction](studies/master-19/README.md) · [Integration plan](studies/master-19/INTEGRATION.md) |
 
+[Research datasets](data/README.md) · [Master 19 moves and development archive](data/master-19/README.md) · [Rebuild the published models](docs/REPRODUCIBILITY.md)
+
 ## Master 19 · Research candidate
 
 What if a player offers a rook, the opponent declines, and the next move leaves the rook on offer? [See an example from a master game](studies/master-19/REPORT.md#one-rook-two-brilliants).

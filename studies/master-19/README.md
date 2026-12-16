@@ -4,6 +4,8 @@
 
 [Illustrated report](REPORT.md) · [Methods and data](METHODS.md) · [App integration plan](INTEGRATION.md) · [Production report](../brilliant-exchange-2026-11-22/REPORT.md)
 
+The [development archive](../../data/master-19/README.md) includes move tables, games, saved evidence and historical experiments. Its rebuild script recovers the complete training matrix from the evidence.
+
 ## Reproduce the results
 
 Use Python 3.12. From the root of an Open Brilly Finder checkout, run the following commands in a POSIX shell. Keep the production model in its original directory alongside this study. A sparse checkout needs both study directories.
