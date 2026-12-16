@@ -1,69 +1,52 @@
 # Open Brilly Finder
 
-**Open Brilly Finder studies how to recognize the sacrifices that earn a Brilliant (!!) on Chess.com.** Mobile Maia and Mute Chess use **Mute Exchange v8**. We’re testing **Mute Exchange v9** as its successor. Both versions learned from master-level play.
+**When does a sacrifice deserve a Brilliant (!!) badge?** We study how Chess.com answers that question and build open classifiers for [Mobile Maia](https://github.com/Dash1971/maia-chess-android) and [Mute Chess](https://github.com/Dash1971/mute-chess). Both apps use **Mute Exchange v8**, and we’re evaluating **v9** as its successor.
 
-| Model | Status | Research and code |
-| --- | --- | --- |
-| **Mute Exchange v8** | Current production model in both apps | [Illustrated report](studies/brilliant-exchange-2026-11-22/REPORT.md) · [Model and implementation](studies/brilliant-exchange-2026-11-22/README.md) |
-| **Mute Exchange v9** | Candidate for both apps, pending further testing and integration | [Illustrated report](studies/master-19/REPORT.md) · [Model and reproduction](studies/master-19/README.md) · [Integration plan](studies/master-19/INTEGRATION.md) |
+## Why we started with En Croissant
 
-[Research datasets](data/README.md) · [v9 moves and development archive](data/master-19/README.md) · [Rebuild the published models](docs/REPRODUCIBILITY.md)
+We love [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant)’s move classification system. Its rules connect engine evaluations to ideas a chess player can recognize, like finding the one strong move in a difficult position. We still use those rules for other move classifications in both apps.
 
-## Mute Exchange v9 · Research candidate
+For Brilliants, we wanted to get closer to the moves Chess.com recognizes. We consider Chess.com a leader in move classification, and its Brilliant model is one of the most interesting we’ve seen. A player can earn a Brilliant by leaving a piece hanging, even after the opponent has already declined the sacrifice. Could an open classifier recognize more of those same ideas?
 
-What if a player offers a rook, the opponent declines, and the next move leaves the rook on offer? Version 9 looks more closely at what changed between the two moves. [See how it found both Brilliants in one game](studies/master-19/REPORT.md#one-rook-two-brilliants).
+### En Croissant and Mute Exchange v8
 
-Across seven players’ galleries, **v9 recognized 883 of 1,073 Brilliants (82.3%)**. On the same moves, **v8 recognized 770 (71.8%)**. We used these galleries during development.
+En Croissant’s Brilliant rule looks for a sacrifice where the player chose the engine’s top move and it stands well above the next choice. Mute Exchange v8 checks whether the opponent can win material by taking a piece. A model trained on **33,037 moves** then weighs the offer, the preceding moves and Stockfish’s analysis. In Mute Chess, it runs locally in the browser.
 
-In a separate test on 150 independent blitz games, v9 recorded **38 hits and 10 false positives**. Version 8 recorded **34 hits and 13 false positives**. The sample is small. The original v8 study below used different games and engine settings.
+We replayed both classifiers on **10,651 moves by Witty_Alien in 337 games** held out of v8 training. Both received the same Stockfish 19 Fast analysis. The benchmark measures how closely each rule matches Chess.com’s Brilliant labels. En Croissant has its own definition of a Brilliant.
 
-## Mute Exchange v8 · Production model
+![Of 416 gallery Brilliants, En Croissant found 98 and v8 found 300. Against Game Review, En Croissant had 99 hits and 21 false positives. V8 had 304 hits and 15 false positives.](docs/benchmarks/en-croissant-v8.svg)
 
-We collected Chess.com Game Reviews for more than a thousand games and built a classifier that tests for a real piece offer, then uses a small trained model to decide which offers earn a badge.
+The chart uses two snapshots of Chess.com’s labels. The **gallery** lists the moves that had earned a Brilliant when we collected it. A later **Game Review** can change the label. We count a hit when that review agrees with an award and a false positive when it doesn’t. We had a review grade for every move in this comparison.
 
-### Results at a glance
+[Benchmark methods and move-by-move results](docs/benchmarks/README.md) · [Original v8 study](studies/brilliant-exchange-2026-11-22/REPORT.md) · [v8 model and code](studies/brilliant-exchange-2026-11-22/README.md)
 
-![Mute Exchange v8 finds 300 of 416 Brilliants against 259 for Mute Selective, with 19 and 15 badges outside the gallery.](studies/brilliant-exchange-2026-11-22/figures/results.png)
+## What we learned about Chess.com's badge
 
-In **337 Witty_Alien games held out from training**, Mute Exchange v8 recognized **300 of 416 Chess.com Brilliants (72.1%)**. It awarded 319 badges; **300 matched Chess.com's gallery (94.0%)**. Our previous classifier, Mute Selective, recognized 259 (62.3%) in the same games.
+Across seven accounts in the original study, **8,290 of 8,295** gallery Brilliants let the opponent capture a piece and come out at least two pawns ahead in the exchange on that square. About one move in eight passed that test. What made a particular offer special?
 
-Of the 19 badges outside the gallery, 7 are Brilliants when Chess.com reviews those games today.
+- **The engines can disagree.** In the [original review study](studies/brilliant-exchange-2026-11-22/REPORT.md#3-it-must-be-chesscoms-top-move), all 1,189 Brilliants that passed our offer test were Chess.com’s first choice. In the 337-game benchmark, Stockfish ranked a different move first on 171 of 439 Game Review Brilliants. V8 still found 73 of those 171.
+- **A declined sacrifice can earn a second Brilliant.** In [this game](studies/master-19/REPORT.md#one-rook-two-brilliants), White offered a rook with **31.Rxh6**. Black declined with **31...Qc8**. White played **32.Qh5**, leaving the rook on h6. Chess.com gave White a Brilliant for both moves. V8 found the first. V9 found both.
+- **The follow-up can be the first move to earn the badge.** Of 66 continuing sacrifices in the v9 test galleries, only 20 followed another Brilliant by the same player. On those 20 follow-ups, v8 found 10 and v9 found 18. In the other 46 cases, the earlier move was absent from the gallery. That’s why v9 tracks the offer even if it didn’t award the earlier move.
+- **The piece on offer can stay put.** In 228 of the 1,073 gallery Brilliants, the player moved one piece and offered another. V9 found 179 of these indirect sacrifices, up from 144 for v8.
 
-Both classifiers were scored on Mute Chess's own Stockfish 19 Fast review output for these games. This is a measured result for one titled player's games, not a promise for every player or setting.
+## Mute Exchange v8 and v9
 
-**[Read the Mute Exchange v8 research report →](studies/brilliant-exchange-2026-11-22/REPORT.md)**
+Both versions learned from master-level play. V9 asks Stockfish to analyze accepting and declining the sacrifice separately. It also tracks what changed since the player’s previous turn.
 
-### How it works
+![V8 found 770 of 1,073 gallery Brilliants and v9 found 883. In 150 independent games, v8 recorded 34 hits and 13 false positives, while v9 recorded 38 hits and 10 false positives.](docs/benchmarks/v8-v9.svg)
 
-First, a chess test: after the move, can the opponent capture a knight, bishop, rook or queen and come out at least two points ahead on that square? That covers 8,290 of the 8,295 Brilliants we collected.
+Across seven players’ galleries, v9 found **113 more Brilliants** on balance, a gain of **10.5 percentage points**. Direct sacrifices accounted for the largest number of extra hits, with 59. Continuing sacrifices showed the biggest improvement in recognition, from 22 of 66 to 41 of 66. We used these galleries during development.
 
-Then a model trained on **33,037 labeled moves** scores the offer. It looks at what happens if the piece is taken, whether the offer was already standing, what the opponent just did, and what Stockfish thinks of the move.
+We then froze v9 and drew **150 independent blitz games** from 30 more players. We checked every move flagged by either version against Game Review. V9 recorded **four more hits and three fewer false positives**. The sample is small, and we can’t estimate how many Brilliants both models missed in those games.
 
-The model is a set of small decision trees. It runs **locally in the browser as ordinary JavaScript**. Training happens ahead of time; it does not learn during play or call a remote service. The code and trained weights are open.
+[v9 research report](studies/master-19/REPORT.md) · [v9 model and reproduction](studies/master-19/README.md) · [Move tables and development archive](data/master-19/README.md)
 
-### What we learned about Chess.com's badge
+## Research and credits
 
-- A Brilliant is always the move Chess.com's engine liked best. Nearly best never counts.
-- It always offers a piece, and almost never leaves the mover worse off.
-- A piece moved into danger that cannot be won straight back is Brilliant 93% of the time. A piece merely left hanging behind a bigger threat almost never is.
-- Chess.com's engine and Stockfish often prefer different moves. That, more than anything, limits how closely an open classifier can follow.
+[Mute Chess Research](https://github.com/Dash1971/mute-chess-research) · [All datasets](data/README.md) · [Rebuild the models](docs/REPRODUCIBILITY.md) · [Research index](docs/RESEARCH-INDEX.md) · [License](LICENSE) · [Third-party credits](THIRD_PARTY.md)
 
-### Get the data and code
-
-- **[Chess.com review labels for 77,696 moves](studies/brilliant-exchange-2026-11-22/data/chesscom-review-moves.csv.gz)**: class, evaluation and preferred move
-- **[Annotated PGN](https://raw.githubusercontent.com/Dash1971/open-brilly-finder/main/studies/brilliant-selective-2026-11-06/data/seven-accounts-last-12-months-chesscom-brilliants.pgn)**: 7,019 games and 8,298 gallery Brilliants across seven accounts
-- [Trained model, browser code and Python reference](studies/brilliant-exchange-2026-11-22/README.md)
-- [Methods, test boundaries and limits](studies/brilliant-exchange-2026-11-22/METHODS.md)
-- [Complete research evidence](docs/RESEARCH-INDEX.md)
+We’re grateful to the developers of [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant), [WintrChess](https://github.com/WintrCat/wintrchess-lib), [Knight’s Eye](https://github.com/knights-eye-chess/move-classifier) and the other projects in our [comparison notes](docs/benchmarks/README.md#sources). This project is independent of Chess.com. Its full classification formula is private. Our research and documentation used OpenAI Codex and Anthropic Claude assistance.
 
 ## What comes next
 
-Test Mute Exchange v9 with more independent players and each app’s own review settings. Measure the extra analysis time, memory and battery use on devices before deciding whether to switch. [See the integration plan for both apps](studies/master-19/INTEGRATION.md).
-
-App releases are managed separately in [Mobile Maia](https://github.com/Dash1971/maia-chess-android) and [Mute Chess](https://github.com/Dash1971/mute-chess).
-
-## Credits
-
-We build on and credit [En Croissant](https://github.com/franciscoBSalgueiro/en-croissant), [WintrChess](https://github.com/WintrCat/wintrchess-lib), [Knight's Eye](https://github.com/knights-eye-chess/move-classifier) and the other projects in our [comparison notes](studies/brilliant-selective-2026-11-06/COMPARISONS.md). This project is independent of Chess.com and those projects; Chess.com's full classification formula is private.
-
-[License](LICENSE) · [Third-party attribution](THIRD_PARTY.md) · [Mute Chess Research](https://github.com/Dash1971/mute-chess-research). Research and documentation used OpenAI Codex and Anthropic Claude assistance.
+We’ll [test v9 inside Mobile Maia and Mute Chess](studies/master-19/INTEGRATION.md) while keeping v8’s results visible. We’ll compare both versions on fresh master games using each app’s review settings, check disagreements against Game Review and measure analysis time, memory and battery use on real devices. V8 stays in production until we can confirm a useful gain without increasing false positives and show that the extra searches are practical in both apps.

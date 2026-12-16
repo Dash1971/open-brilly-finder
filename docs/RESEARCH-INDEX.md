@@ -2,6 +2,8 @@
 
 [Research datasets](../data/README.md) · [Mute Exchange v9 archive](../data/master-19/README.md) · [Independent refits and checksums](REPRODUCIBILITY.md)
 
+[Compare En Croissant with production v8 and see the v8 and v9 results](benchmarks/README.md). The benchmark includes the saved decisions, replay code and both charts.
+
 ## Mute Exchange v9 · Research candidate
 
 Read the [Mute Exchange v9 report](../studies/master-19/REPORT.md) for the comparison with v8 on the same moves. The [reproduction guide](../studies/master-19/README.md) includes the weights, a refit from the ordered training data and a replay of both classifiers. See [methods and data](../studies/master-19/METHODS.md) for sample boundaries and [integration](../studies/master-19/INTEGRATION.md) for the remaining work in both apps.
