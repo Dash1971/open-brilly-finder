@@ -162,24 +162,13 @@ def replay():
         "scored moves,",
         excluded,
         "overlap exclusions,",
-        sum(r[4] for r in rows),
-        "gallery Brilliants",
+        sum(r[5] == "brilliant" for r in rows),
+        "Game Review Brilliants",
     )
     for j, name in [(8, "En Croissant"), (7, "Mute Exchange v8")]:
         flags = [r for r in rows if r[j]]
-        print(
-            name,
-            len(flags),
-            "awards,",
-            sum(r[4] for r in flags),
-            "gallery hits,",
-            sum(r[5] == "brilliant" for r in flags),
-            "review hits,",
-            sum(r[5] != "brilliant" for r in flags),
-            "false positives against review,",
-            sum(not r[4] and r[5] != "brilliant" for r in flags),
-            "outside both",
-        )
+        hits = sum(r[5] == "brilliant" for r in flags)
+        print(name, hits, "hits,", len(flags) - hits, "false positives")
     data = io.StringIO()
     writer = csv.writer(data, lineterminator="\n")
     writer.writerow(

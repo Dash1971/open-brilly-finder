@@ -27,25 +27,25 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def results(gallery, reviews, field, label):
-    hits = sum(int(r[field]) for r in gallery)
+def results(reviews, field, label, positive):
     flags = [r for r in reviews if r[field] == "1"]
-    matches = sum(
-        r[label] == "brilliant" if label == "review_class" else r[label] == "1" for r in flags
-    )
-    return hits, matches, len(flags) - matches
+    hits = sum(r[label] == positive for r in flags)
+    return hits, len(flags) - hits
 
 
-def chart(title, gallery_note, review_note, reference, rows):
-    description = " ".join(
-        f"{name} found {g} of {reference} gallery Brilliants and had {h} review matches and {f} false positives."
-        for (name, _), (g, h, f) in rows
+def chart(title, note, rows):
+    description = (
+        note
+        + ". "
+        + " ".join(
+            f"{name} had {hits} hits and {fp} false positives." for (name, _), (hits, fp) in rows
+        )
     )
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="338" viewBox="0 0 1100 338" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title>',
         f'<desc id="desc">{escape(description)}</desc>',
-        '<rect width="1100" height="338" rx="16" fill="#f7f9fc"/>',
+        '<rect width="1100" height="300" rx="16" fill="#f7f9fc"/>',
         '<g font-family="Arial, Helvetica, sans-serif" fill="#15263b">',
     ]
 
@@ -55,26 +55,24 @@ def chart(title, gallery_note, review_note, reference, rows):
         )
 
     def bar(x, y, w, color):
-        parts.append(f'<rect x="{x}" y="{y}" width="{w:.2f}" height="13" rx="4" fill="{color}"/>')
+        parts.append(f'<rect x="{x}" y="{y}" width="{w:.2f}" height="24" rx="4" fill="{color}"/>')
 
-    text(30, 42, title, 30, 700)
+    text(32, 43, title, 30, 700)
+    text(32, 77, note, 21, 400, MUTED)
+    text(32, 128, "Classifier", 22, 700)
+    text(316, 128, "Brilliants found", 22, 700)
+    text(825, 128, "False positives", 22, 700)
     parts.append(
-        '<path d="M30 62H1070 M613 81V313 M30 226H1070" fill="none" stroke="#cdd8e5" stroke-width="1.5"/>'
+        '<path d="M32 97H1068 M32 147H1068 M32 215H1068 M790 109V277" fill="none" stroke="#cdd8e5" stroke-width="1.5"/>'
     )
-    text(30, 99, "Gallery Brilliants found", 23, 700)
-    text(30, 126, gallery_note, 19, 400, MUTED)
-    text(742, 99, "Game Review hits", 23, 700, INK, "middle")
-    text(858, 126, review_note, 19, 400, MUTED, "middle")
-    text(976, 99, "False positives", 23, 700, INK, "middle")
-    for i, ((name, color), (gallery, hits, fp)) in enumerate(rows):
-        y = 180 + i * 89
-        text(30, y, name, 24, 700, color)
-        text(352, y, f"{gallery:,} / {reference:,}", 22, 400, INK, "middle")
-        text(582, y, f"{gallery / reference:.1%}", 27, 700, color, "end")
-        bar(30, y + 14, 552, "#dfe6ef")
-        bar(30, y + 14, 552 * gallery / reference, color)
-        text(742, y + 7, str(hits), 35, 700, color, "middle")
-        text(976, y + 7, str(fp), 35, 700, color, "middle")
+    # Counts in both columns share a zero baseline and scale within each chart.
+    unit = 360 / max(max(pair) for _, pair in rows)
+    for i, ((name, color), (hits, fp)) in enumerate(rows):
+        y = 181 + i * 69
+        text(32, y + 8, name, 24, 700, color)
+        for x, value in [(316, hits), (825, fp)]:
+            bar(x, y - 12, unit * value, color)
+            text(round(x + unit * value) + 14, y + 10, f"{value:,}", 29, 700)
     parts.extend(["</g>", "</svg>", ""])
     return "\n".join(parts)
 
@@ -84,68 +82,52 @@ def main():
     parser.add_argument("--write", action="store_true", help="Regenerate both charts")
     args = parser.parse_args()
     moves = read(HERE / "witty-337.csv.gz")
-    gallery = [r for r in moves if r["gallery_brilliant"] == "1"]
     reviewed = [r for r in moves if r["review_class"] == "brilliant"]
     check(len({(r["game_id"], r["ply"]) for r in moves}) == len(moves) == 10651, "Move keys")
     check(
-        len({r["game_id"] for r in moves}) == 337 and len(gallery) == 416 and len(reviewed) == 439,
+        len({r["game_id"] for r in moves}) == 337
+        and len(reviewed) == 439
+        and all(r["review_class"] for r in moves),
         "Benchmark sample",
     )
-    check(
-        sum(int(r["gallery_brilliant"]) for r in reviewed) == 400
-        and sum(int(r["v8"]) for r in reviewed if r["gallery_brilliant"] == "0") == 7,
-        "Gallery and review overlap",
-    )
     first = [
-        (model, results(gallery, moves, k, "review_class"))
+        (model, results(moves, k, "review_class", "brilliant"))
         for model, k in [(EC, "en_croissant"), (V8, "v8")]
     ]
-    check(first == [(EC, (98, 99, 21)), (V8, (300, 304, 15))], "Benchmark results")
+    check(first == [(EC, (99, 21)), (V8, (304, 15))], "Benchmark results")
     other = [r for r in reviewed if r["stockfish_first"] != r["uci"]]
     check(len(other) == 171 and sum(int(r["v8"]) for r in other) == 73, "Top moves")
-    g = read(TEST / "gallery.csv")
-    u = read(TEST / "unseen.csv")
+    moves = read(TEST / "unseen.csv")
+    games = {r["game_id"] for r in read(TEST / "unseen-games.csv")}
     check(
-        len(g) == 1073 and len(read(TEST / "unseen-games.csv")) == 150 and len(u) == 55,
-        "v9 samples",
+        len(games) == 150 and len({(r["game"], r["ply"]) for r in moves}) == len(moves) == 55,
+        "Independent sample",
+    )
+    check(
+        all(
+            r["game"] in games
+            and r["chesscom"] in {"0", "1"}
+            and "1" in (r["production"], r["master19"])
+            for r in moves
+        ),
+        "Missing review or award",
     )
     second = [
-        (model, results(g, u, k, "chesscom")) for model, k in [(V8, "production"), (V9, "master19")]
+        (model, results(moves, k, "chesscom", "1"))
+        for model, k in [(V8, "production"), (V9, "master19")]
     ]
-    check(second == [(V8, (770, 34, 13)), (V9, (883, 38, 10))], "v9 comparison")
-    for kind, counts in [
-        ("direct", (777, 604, 663)),
-        ("indirect", (228, 144, 179)),
-        ("continuing", (66, 22, 41)),
-    ]:
-        rows = [r for r in g if r["kind"] == kind]
-        check(
-            (len(rows), *(sum(int(r[k]) for r in rows) for k in ["production", "master19"]))
-            == counts,
-            kind,
-        )
-    keys = {(r["game"], int(r["ply"])) for r in g}
-    doubles = [r for r in g if r["kind"] == "continuing" and (r["game"], int(r["ply"]) - 2) in keys]
-    check(
-        len(doubles) == 20
-        and sum(int(r["master19"]) for r in doubles) == 18
-        and sum(int(r["production"]) for r in doubles) == 10,
-        "Successive awards",
-    )
-    print(first, second, sep="\n")
+    check(second == [(V8, (34, 13)), (V9, (38, 10))], "v9 comparison")
+    for model, counts in first + second:
+        print(model[0], counts[0], "hits,", counts[1], "false positives")
     charts = {
         "en-croissant-v8": chart(
             "En Croissant and Mute Exchange v8",
-            "337 Witty_Alien games  ·  416 labeled moves",
-            "Same games  ·  439 labeled Brilliants",
-            len(gallery),
+            "Chess.com Game Review  ·  337 Witty_Alien games  ·  439 Brilliants in 10,651 moves",
             first,
         ),
         "v8-v9": chart(
             "Mute Exchange v8 and v9",
-            "941 games  ·  7 players  ·  1,073 labeled moves",
-            "150 independent games  ·  55 moves checked",
-            len(g),
+            "Chess.com Game Review  ·  150 independent blitz games  ·  All 55 flagged moves checked",
             second,
         ),
     }

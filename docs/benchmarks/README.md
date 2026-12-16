@@ -8,22 +8,11 @@ We asked how closely two open rules reproduce Chess.com’s Brilliant labels whe
 
 We used all 337 Witty_Alien games from the [original v8 test](../../studies/brilliant-exchange-2026-11-22/METHODS.md#test). The replay covers the player’s **10,651 scored moves**, including moves outside v8’s offer filter. Restricting En Croissant to v8’s candidates would prevent it from recognizing different kinds of sacrifices. We held the input games, side, moves and engine snapshots fixed. This sample represents one player and was held out from v8 training.
 
-![En Croissant found 98 of 416 gallery moves and v8 found 300. Against Game Review the hit counts were 99 and 304, with 21 and 15 false positives respectively.](en-croissant-v8.svg)
+Both charts use **Chess.com Game Review** as the sole reference. We count a hit when the classifier and Game Review mark the same move Brilliant. If the classifier awards a Brilliant and Game Review gives the move another grade, we count a false positive.
 
-| Reference and measure | En Croissant | Mute Exchange v8 |
-| --- | ---: | ---: |
-| Total Brilliant awards | 120 | 319 |
-| Hits among 416 gallery Brilliants | 98 (23.6%) | 300 (72.1%) |
-| Awards outside the gallery | 22 | 19 |
-| Hits among 439 Game Review Brilliants | 99 (22.6%) | 304 (69.2%) |
-| False positives against Game Review | 21 | 15 |
-| Game Review Brilliants missed | 340 | 135 |
+![Chess.com Game Review confirmed 99 Brilliants for En Croissant and 304 for v8. En Croissant had 21 false positives and v8 had 15.](en-croissant-v8.svg)
 
-**Why do the references differ?** The gallery and the saved November 22, 2026 Game Reviews agree on 400 Brilliants. The gallery alone lists 16 and the reviews alone list 39. The review counts here come from joining the [complete move table](../../studies/brilliant-exchange-2026-11-22/data/chesscom-review-moves.csv.gz) to the native snapshots by game ID and one-based ply. A hit means the review called that move Brilliant. A false positive means the classifier awarded it and the review gave it another grade.
-
-The [original v8 report](../../studies/brilliant-exchange-2026-11-22/REPORT.md#what-we-achieved) mentions 28 review-only Brilliants. We could not reproduce that figure from the published rows. We use 39 here, including seven that v8 awarded. This leaves the published 300 gallery hits unchanged.
-
-The original v8 study also reports 12 v8 awards missing from *both* references. For the Game Review comparison we include three more v8 awards listed in the gallery that the review graded differently, giving 15. A gallery omission by itself does not establish a false positive.
+We joined the [November 22, 2026 Game Review grades](../../studies/brilliant-exchange-2026-11-22/data/chesscom-review-moves.csv.gz) to the engine snapshots by game ID and one-based ply. Every move in this comparison has a grade. Game Review marked 439 moves Brilliant. En Croissant recognized 99 of them (22.6%) and Mute Exchange v8 recognized 304 (69.2%).
 
 ### How we ran the rules
 
@@ -32,16 +21,17 @@ The original v8 study also reports 12 v8 awards missing from *both* references. 
 - **Mute Exchange v8.** The replay uses the [standalone production features](../../studies/master-19/runtime/brilliant-exchange-2026-11-22/code/) and [published weights and cutoff](../../studies/brilliant-exchange-2026-11-22/model/mute-exchange-model.json). It checks the model hash and verifies every [published candidate decision](../../studies/brilliant-exchange-2026-11-22/data/heldout-outcomes.csv). It checks for additional awards outside that file.
 - **One reason for the difference.** Stockfish’s first choice differed from the played move on 171 of the 439 review Brilliants. En Croissant’s rule requires the first choice. V8 weighed other evidence and recognized 73 of those 171 moves. This explains part of the difference under these settings.
 
-The [CSV](witty-337.csv.gz) contains the game ID, one-based ply, SAN and UCI move, gallery flag, saved review class, Stockfish’s first move in UCI and the two binary award decisions. The review export omits promotion suffixes. The replay checks the origin and destination for those moves and keeps the full promotion from the game record.
+The [CSV](witty-337.csv.gz) contains the game ID, one-based ply, SAN and UCI move, saved review class, Stockfish’s first move in UCI and the two binary award decisions. The archived gallery flag is retained for compatibility and excluded from both charts. The review export omits promotion suffixes. The replay checks the origin and destination for those moves and keeps the full promotion from the game record.
 
 ## Mute Exchange v8 and v9
 
 The second chart uses different games and engine settings. Compare versions **within each sample**. The two charts cannot establish a direct comparison between En Croissant and v9.
 
-![V8 found 770 and v9 found 883 of 1,073 gallery Brilliants. In 150 independent games, v8 had 34 hits and 13 false positives and v9 had 38 hits and 10 false positives.](v8-v9.svg)
+![In 150 independent games, Game Review confirmed 34 Brilliants for v8 and 38 for v9. V8 had 13 false positives and v9 had 10.](v8-v9.svg)
 
-- [Gallery moves](../../studies/master-19/validation/gallery.csv) cover 1,073 known Brilliants across seven accounts and 941 games reused during development. A continuing offer means the same piece was already on offer after the player’s previous turn. We looked up the same game two plies earlier. In 20 of the 66 continuing cases, the earlier move also appeared in the gallery. V8 found 10 of those follow-ups and v9 found 18.
-- [Independent decisions](../../studies/master-19/validation/unseen.csv) cover all 55 moves flagged by at least one classifier in [150 games](../../studies/master-19/validation/unseen-games.csv). We checked those moves against Game Review. This supports counts of hits and false positives. The sample cannot tell us how many Brilliants neither model flagged.
+The [paired decisions](../../studies/master-19/validation/unseen.csv) cover all 55 moves flagged by either classifier in [150 independent games](../../studies/master-19/validation/unseen-games.csv). Game Review confirmed 33 moves that both versions flagged, one flagged only by v8 and five flagged only by v9. We can count hits and false positives. We can’t calculate the percentage of all Brilliants found because we didn’t check every unflagged move.
+
+For the two examples in the project overview, see [the games](../../studies/master-19/validation/unseen.pgn) and the paired decisions for game `186322569138` at plies 46 and 48 and game `187272452492` at ply 65.
 
 See the [v9 report](../../studies/master-19/REPORT.md) for a worked example and the [methods](../../studies/master-19/METHODS.md) for selection, exclusions and engine budgets.
 
