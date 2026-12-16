@@ -1,37 +1,37 @@
 # Open Brilly Finder
 
-**Open Brilly Finder studies how to recognize the sacrifices that earn a Brilliant (!!) on Chess.com.** Mobile Maia and Mute Chess use Mute Exchange. We also publish a separate candidate for master-level games.
+**Open Brilly Finder studies how to recognize the sacrifices that earn a Brilliant (!!) on Chess.com.** Mobile Maia and Mute Chess use **Mute Exchange v8**. We’re testing **Mute Exchange v9** as its successor. Both versions learned from master-level play.
 
 | Model | Status | Research and code |
 | --- | --- | --- |
-| **Mute Exchange** | Current production model in both apps | [Illustrated report](studies/brilliant-exchange-2026-11-22/REPORT.md) · [Model and implementation](studies/brilliant-exchange-2026-11-22/README.md) |
-| **Master 19** | Research candidate for moves by players rated 2400 or higher | [Illustrated report](studies/master-19/REPORT.md) · [Model and reproduction](studies/master-19/README.md) · [Integration plan](studies/master-19/INTEGRATION.md) |
+| **Mute Exchange v8** | Current production model in both apps | [Illustrated report](studies/brilliant-exchange-2026-11-22/REPORT.md) · [Model and implementation](studies/brilliant-exchange-2026-11-22/README.md) |
+| **Mute Exchange v9** | Candidate for both apps, pending further testing and integration | [Illustrated report](studies/master-19/REPORT.md) · [Model and reproduction](studies/master-19/README.md) · [Integration plan](studies/master-19/INTEGRATION.md) |
 
-[Research datasets](data/README.md) · [Master 19 moves and development archive](data/master-19/README.md) · [Rebuild the published models](docs/REPRODUCIBILITY.md)
+[Research datasets](data/README.md) · [v9 moves and development archive](data/master-19/README.md) · [Rebuild the published models](docs/REPRODUCIBILITY.md)
 
-## Master 19 · Research candidate
+## Mute Exchange v9 · Research candidate
 
-What if a player offers a rook, the opponent declines, and the next move leaves the rook on offer? [See an example from a master game](studies/master-19/REPORT.md#one-rook-two-brilliants).
+What if a player offers a rook, the opponent declines, and the next move leaves the rook on offer? Version 9 looks more closely at what changed between the two moves. [See how it found both Brilliants in one game](studies/master-19/REPORT.md#one-rook-two-brilliants).
 
-On the **same 1,073 gallery Brilliants** from seven players, Master 19 recognized **883 (82.3%)** and Mute Exchange recognized **770 (71.8%)**. In a separate sample of 150 rated blitz games, Master 19 recorded **38 matches and 10 false positives** against **34 and 13** for Mute Exchange. The gallery was reused during development. The independent sample is small.
+Across seven players’ galleries, **v9 recognized 883 of 1,073 Brilliants (82.3%)**. On the same moves, **v8 recognized 770 (71.8%)**. We used these galleries during development.
 
-Master 19 is a possible replacement that needs further testing and integration work. Both apps still use Mute Exchange. The original production study below used different games and engine settings.
+In a separate test on 150 independent blitz games, v9 recorded **38 hits and 10 false positives**. Version 8 recorded **34 hits and 13 false positives**. The sample is small. The original v8 study below used different games and engine settings.
 
-## Mute Exchange · Production model
+## Mute Exchange v8 · Production model
 
 We collected Chess.com Game Reviews for more than a thousand games and built a classifier that tests for a real piece offer, then uses a small trained model to decide which offers earn a badge.
 
 ### Results at a glance
 
-![Mute Exchange finds 300 of 416 Brilliants against 259 for Mute Selective, with 19 and 15 badges outside the gallery.](studies/brilliant-exchange-2026-11-22/figures/results.png)
+![Mute Exchange v8 finds 300 of 416 Brilliants against 259 for Mute Selective, with 19 and 15 badges outside the gallery.](studies/brilliant-exchange-2026-11-22/figures/results.png)
 
-In **337 Witty_Alien games held out from training**, Mute Exchange recognized **300 of 416 Chess.com Brilliants (72.1%)**. It awarded 319 badges; **300 matched Chess.com's gallery (94.0%)**. Our previous classifier, Mute Selective, recognized 259 (62.3%) in the same games.
+In **337 Witty_Alien games held out from training**, Mute Exchange v8 recognized **300 of 416 Chess.com Brilliants (72.1%)**. It awarded 319 badges; **300 matched Chess.com's gallery (94.0%)**. Our previous classifier, Mute Selective, recognized 259 (62.3%) in the same games.
 
 Of the 19 badges outside the gallery, 7 are Brilliants when Chess.com reviews those games today.
 
 Both classifiers were scored on Mute Chess's own Stockfish 19 Fast review output for these games. This is a measured result for one titled player's games, not a promise for every player or setting.
 
-**[Read the Mute Exchange research report →](studies/brilliant-exchange-2026-11-22/REPORT.md)**
+**[Read the Mute Exchange v8 research report →](studies/brilliant-exchange-2026-11-22/REPORT.md)**
 
 ### How it works
 
@@ -58,7 +58,7 @@ The model is a set of small decision trees. It runs **locally in the browser as 
 
 ## What comes next
 
-Test Master 19 with more independent players and each app’s own review settings. Measure the extra analysis time, memory and battery use on devices before deciding whether to switch. [See the integration plan for both apps](studies/master-19/INTEGRATION.md).
+Test Mute Exchange v9 with more independent players and each app’s own review settings. Measure the extra analysis time, memory and battery use on devices before deciding whether to switch. [See the integration plan for both apps](studies/master-19/INTEGRATION.md).
 
 App releases are managed separately in [Mobile Maia](https://github.com/Dash1971/maia-chess-android) and [Mute Chess](https://github.com/Dash1971/mute-chess).
 

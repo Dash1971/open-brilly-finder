@@ -1,8 +1,8 @@
-# Master 19 study design and data
+# Mute Exchange v9 study design and data
 
 [Report](REPORT.md) · [Reproduction](README.md) · [Integration](INTEGRATION.md)
 
-The question was whether a detector trained on master-level play could find more Chess.com Brilliants than the current production classifier without increasing false positives. We compare the two rules on the same moves within each sample. The input is a completed standard chess game. Only the mover must have a PGN rating of at least 2400. This operational definition of master level uses the rating at the time of the game. It does not require a formal title or use a lower threshold for other players.
+We tested whether Mute Exchange v9 could recognize more Brilliants than v8 without increasing false positives. Both models drew on master-level play. For this comparison, we scored both versions on the same moves in completed standard games. We required a PGN rating of at least 2400 for the mover, with no title requirement or minimum rating for the opponent.
 
 ## Training data
 
@@ -14,7 +14,9 @@ The [training matrix](training/features.csv.gz) contains 12,592 distinct game an
 | Archive without a review grade | 6,963 | 3,888 | Listed in the gallery |
 | Additional training galleries | 4,125 | 1,942 | Listed in the gallery |
 
-The archive comes from the [earlier study’s training pool](../brilliant-exchange-2026-11-22/METHODS.md). We restricted it to master-level offers with a net cost and available engine evidence. Where a review grade was present, it took priority. **Absence from a gallery is a proxy negative.** This introduces label noise. A fresh review can disagree with a saved gallery. The training mix deliberately concentrates on offers and does not estimate the prevalence of Brilliants in ordinary games.
+The archive comes from the [v8 training pool](../brilliant-exchange-2026-11-22/METHODS.md). That study included gallery players and some of their opponents. Matching its [training candidates](../brilliant-exchange-2026-11-22/data/candidates.csv.gz) to the [game headers](../brilliant-selective-2026-11-06/data/seven-accounts-last-12-months-chesscom-brilliants.pgn) by game ID and ply gives 32,768 of 33,037 moves by players rated at least 2400. For v9 we applied that rating cutoff to every training row and selected offers with a net cost and available engine evidence.
+
+Where a review grade was present, it took priority. **Absence from a gallery is a proxy negative.** This introduces label noise. A fresh review can disagree with a saved gallery. The training mix deliberately concentrates on offers and does not estimate the prevalence of Brilliants in ordinary games.
 
 The first six fields are game ID, one-based ply, group, target, mover rating and source. Only the following 423 columns enter the final classifier, in order as 32-bit floats. The target is one for a Brilliant and zero otherwise. The model receives no player name, rating, game identifier, game result, later move or Chess.com grade as a feature. A search variation is a hypothetical continuation generated at that position.
 
@@ -27,13 +29,13 @@ The [fit](training/train.py) uses CatBoost 1.2.8 with binary log loss, 500 depth
 1. After a move, enumerate legal captures of non-pawn pieces. Follow legal exchanges on the same square, choosing the least valuable recapturer. A gain of two or more pawns for the opponent identifies an offer. For the final model, the largest gain must exceed the value the mover just captured or gained through promotion.
 2. Search the pre-move position with native Stockfish 18, MultiPV 2 and a 100,000-node budget. From the post-move position, restrict replies to captures on offered target squares for 45,000 nodes, then all other replies for 65,000 nodes. Omit an empty reply set. Each process uses one thread and a 64 MB hash. The supporting path can request additional searches.
 3. Extract [board and search evidence](runtime/brilliant-master-v19/evidence19.py) and [same-player context](runtime/brilliant-master-v19/context19.py). Evaluate the final forest. A supporting award survives at a score of at least 0.60. A new award needs at least 0.85, a net loss of at least two pawns and a best alternative no greater than +150 centipawns for the mover. See the [policy](runtime/brilliant-master-v19/policy19.json).
-4. If both possible supporting decisions lead to the same outcome, skip that supporting check. Otherwise evaluate the entire chain of earlier same-color offers back to the first gap, including offers that miss the final filter. The supporting detector is internal to Master 19. Mute Exchange serves only as the production benchmark.
+4. If both possible supporting decisions lead to the same outcome, skip that supporting check. Otherwise evaluate the entire chain of earlier same-color offers back to the first gap, including offers that miss the final filter. The supporting detector is internal to Mute Exchange v9. Mute Exchange v8 serves only as the production benchmark.
 
-The research comparison uses the [production JSON](../brilliant-exchange-2026-11-22/model/mute-exchange-model.json) and a Python feature implementation. It feeds production and the supporting path the same fixed-depth Stockfish 19 small-network evidence, with two root lines at depth 12 and no time cap. Master 19 also uses the native searches above. The comparison measures classifier outputs before app-specific confirmation, book display and annotation rules. The original production report measured a different setting.
+The research comparison uses the [production JSON](../brilliant-exchange-2026-11-22/model/mute-exchange-model.json) and a Python feature implementation. It feeds production and the supporting path the same fixed-depth Stockfish 19 small-network evidence, with two root lines at depth 12 and no time cap. Mute Exchange v9 also uses the native searches above. The comparison measures classifier outputs before app-specific confirmation, book display and annotation rules. The original production report measured a different setting.
 
 ## Gallery results by player
 
-| Gallery account | Labeled moves | Production hits | Master 19 hits |
+| Gallery account | Labeled moves | v8 hits | v9 hits |
 | --- | ---: | ---: | ---: |
 | grigorgrigorov | 140 | 95 | 124 |
 | leon009 | 65 | 50 | 56 |

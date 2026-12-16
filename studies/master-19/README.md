@@ -1,8 +1,10 @@
-# Master 19
+# Mute Exchange v9
 
-**Research candidate for Mobile Maia and Mute Chess.** Both apps continue to use [Mute Exchange](../brilliant-exchange-2026-11-22/README.md). This study provides a Python reference for completed standard games. It scores moves by players rated at least 2400 and imposes no minimum rating on their opponents.
+**Research candidate for Mobile Maia and Mute Chess.** Both apps continue to use [Mute Exchange v8](../brilliant-exchange-2026-11-22/README.md). This study provides a Python reference for completed standard games. It scores moves by players rated at least 2400 and imposes no minimum rating on their opponents.
 
 [Illustrated report](REPORT.md) · [Methods and data](METHODS.md) · [App integration plan](INTEGRATION.md) · [Production report](../brilliant-exchange-2026-11-22/REPORT.md)
+
+The research name for v9 was **Master 19**. Existing paths, commands and output fields retain the identifiers `master-19`, `master19` and `brilliant-master-v19` so earlier experiments remain reproducible.
 
 The [development archive](../../data/master-19/README.md) includes move tables, games, saved evidence and historical experiments. Its rebuild script recovers the complete training matrix from the evidence.
 
@@ -21,7 +23,7 @@ python reproduce.py
 
 After installation, this check runs offline without Stockfish or a Chess.com account. It checks the [file manifest](SHA256SUMS), verifies the decoded weights, recomputes all 2,214 final gallery scores with the saved supporting decisions and replays both detectors on all 150 independent games using [recorded engine results](validation/engine-results.json.gz). Missing requests fail the replay. The gallery production counts come from saved decisions. Use the live gallery command below to regenerate those decisions.
 
-| Check | Mute Exchange | Master 19 |
+| Check | Mute Exchange v8 | Mute Exchange v9 |
 | --- | ---: | ---: |
 | Hits among 1,073 gallery moves | 770 | 883 |
 | Independent hits | 34 | 38 |

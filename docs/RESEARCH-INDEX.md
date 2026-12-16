@@ -1,14 +1,14 @@
 # Research evidence
 
-[Research datasets](../data/README.md) · [Master 19 archive](../data/master-19/README.md) · [Independent refits and checksums](REPRODUCIBILITY.md)
+[Research datasets](../data/README.md) · [Mute Exchange v9 archive](../data/master-19/README.md) · [Independent refits and checksums](REPRODUCIBILITY.md)
 
-## Master 19 · Research candidate
+## Mute Exchange v9 · Research candidate
 
-Read the [Master 19 report](../studies/master-19/REPORT.md) for the paired master-level study. The [reproduction guide](../studies/master-19/README.md) includes the weights, a refit from the ordered training data and a replay of both classifiers. See [methods and data](../studies/master-19/METHODS.md) for sample boundaries and [integration](../studies/master-19/INTEGRATION.md) for the remaining work in both apps.
+Read the [Mute Exchange v9 report](../studies/master-19/REPORT.md) for the comparison with v8 on the same moves. The [reproduction guide](../studies/master-19/README.md) includes the weights, a refit from the ordered training data and a replay of both classifiers. See [methods and data](../studies/master-19/METHODS.md) for sample boundaries and [integration](../studies/master-19/INTEGRATION.md) for the remaining work in both apps.
 
-## Mute Exchange · Production model
+## Mute Exchange v8 · Production model
 
-Start with the **[illustrated report](../studies/brilliant-exchange-2026-11-22/REPORT.md)** for what Mute Exchange achieves and how it works.
+Start with the **[illustrated report](../studies/brilliant-exchange-2026-11-22/REPORT.md)** for what Mute Exchange v8 achieves and how it works.
 
 | What you need | Where to find it |
 | --- | --- |
@@ -22,7 +22,7 @@ Start with the **[illustrated report](../studies/brilliant-exchange-2026-11-22/R
 
 ## Research appendix
 
-The previous classifier, Mute Selective, is documented in its [own study](../studies/brilliant-selective-2026-11-06/REPORT.md), with the gallery collection, the 1,000-game native test and the complete scientific archive. Mute Exchange reuses its games, labels and test sample.
+The previous classifier, Mute Selective, is documented in its [own study](../studies/brilliant-selective-2026-11-06/REPORT.md), with the gallery collection, the 1,000-game native test and the complete scientific archive. Mute Exchange v8 reuses its games, labels and test sample.
 
 The [archived research index](HISTORICAL-RESEARCH-INDEX.md) lists the individual investigations, alternative methods and earlier models. Their original results are preserved for reproducibility. The report and algorithm linked above describe the selected model.
 

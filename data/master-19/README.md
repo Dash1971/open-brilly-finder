@@ -1,6 +1,8 @@
-# Master 19 research data
+# Mute Exchange v9 research data
 
-Use the files here to look up moves, reconstruct training inputs and inspect the development history. The [research report](../../studies/master-19/REPORT.md) and [methods](../../studies/master-19/METHODS.md) explain the published comparison with Mute Exchange. The [original Game Review table](../../studies/brilliant-exchange-2026-11-22/data/chesscom-review-moves.csv.gz) stays separate because the later collections recorded different information.
+Use the files here to look up moves, reconstruct training inputs and inspect the development history. The [research report](../../studies/master-19/REPORT.md) and [methods](../../studies/master-19/METHODS.md) explain the published comparison with Mute Exchange v8. The [original Game Review table](../../studies/brilliant-exchange-2026-11-22/data/chesscom-review-moves.csv.gz) stays separate because the later collections recorded different information.
+
+The original research name was **Master 19**. The archive, file paths and `master19_*` columns retain that name. The `production` column refers to v8.
 
 ## Find a move
 
@@ -18,7 +20,7 @@ The move table covers the gallery player's side. A 1 in `gallery_brilliant` mean
 | cal | 5 | 341 | 14,596 | 379 |
 | test | 7 | 941 | 39,329 | 1,073 |
 
-The seven test galleries were reused during development. The final Master 19 results here cover that group only. The other groups have blank final predictions. The `candidate_kind` field records the saved sacrifice classification where available. The `excluded_id` flag marks membership in the [training exclusion list](../../studies/master-19/training/excluded.json). A gallery row can be outside the training matrix for other reasons, such as failing the offer filter.
+The seven test galleries were reused during development. The final Mute Exchange v9 results here cover that group only. The other groups have blank final predictions. The `candidate_kind` field records the saved sacrifice classification where available. The `excluded_id` flag marks membership in the [training exclusion list](../../studies/master-19/training/excluded.json). A gallery row can be outside the training matrix for other reasons, such as failing the offer filter.
 
 ### Sampled games
 
@@ -39,7 +41,7 @@ For `review_source=sequence` (87 games) we checked the saved move-sequence check
 
 ### Reading the predictions
 
-- `production` is the Mute Exchange decision. The gallery's `supporting_award` records the historical supporting detector.
+- `production` is the Mute Exchange v8 decision. The gallery's `supporting_award` records the historical supporting detector.
 - `master19_score` is the final classifier score where evaluated. `master19_award` includes the decision rules. Zero means no award. A blank means the result is unavailable for that field.
 - The [published training rows](../../studies/master-19/training/features.csv.gz) include earlier archives and selected development candidates. Their `source` field distinguishes review labels from gallery membership.
 

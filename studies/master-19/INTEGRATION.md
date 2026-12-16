@@ -1,6 +1,6 @@
-# Testing Master 19 in Mobile Maia and Mute Chess
+# Testing Mute Exchange v9 in Mobile Maia and Mute Chess
 
-**Proposed integration. Both apps still use Mute Exchange.** Master 19 needs additional searches, feature extraction and a CatBoost evaluator. Replacing the production JSON alone will fail. Keep production results visible while evaluating the candidate separately on completed games.
+**Proposed integration. Both apps still use Mute Exchange v8.** Mute Exchange v9 needs additional searches, feature extraction and a CatBoost evaluator. Replacing the production JSON alone will fail. Keep production results visible while evaluating the candidate separately on completed games.
 
 [Study report](REPORT.md) · [Reference and tests](README.md) · [Exact scoring protocol](METHODS.md#scoring-protocol)
 
@@ -20,7 +20,7 @@ The current Dart path is [MoveClassifier in review_widgets.dart](https://github.
 - Add an opt-in candidate evaluator alongside the existing classification job. Give it the whole move sequence and engine evidence. Keep engine work outside the UI isolate and propagate cancellation and game changes to every search.
 - Compare a Dart tree evaluator or a native library accessed through FFI against the Python outputs. Load the final forest once per worker and load supporting assets on demand. Test Android memory pressure before considering a second engine.
 - Compare raw detector output first, then apply the app's existing move precedence, excluded plies and confirmation rules separately. Verify saved reviews, reopening, graph labels, PGN export with and without annotations and cancellation during the second search.
-- Start with the existing [parity tests](https://github.com/Dash1971/maia-chess-android/blob/3e5635948874b6620ae0070b87c31e229d2484aa/test/brilliant_exchange_parity_test.dart). Keep those production expectations intact and create separate Master 19 fixtures.
+- Start with the existing [parity tests](https://github.com/Dash1971/maia-chess-android/blob/3e5635948874b6620ae0070b87c31e229d2484aa/test/brilliant_exchange_parity_test.dart). Keep those production expectations intact and create separate Mute Exchange v9 fixtures.
 
 ## Mute Chess
 

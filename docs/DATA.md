@@ -1,8 +1,8 @@
 # Data guide
 
-## Master 19
+## Mute Exchange v9
 
-The [Master 19 dataset](../data/master-19/README.md) adds 124,660 gallery-side moves and 43,846 sampled moves with separate fields for gallery membership, saved Brilliant checks and detector decisions. The [dataset index](../data/README.md) links the original collections. See [rebuild instructions](REPRODUCIBILITY.md) for the tested training commands.
+The [Mute Exchange v9 dataset](../data/master-19/README.md) adds 124,660 gallery-side moves and 43,846 sampled moves with separate fields for gallery membership, saved Brilliant checks and detector decisions. The [dataset index](../data/README.md) links the original collections. See [rebuild instructions](REPRODUCIBILITY.md) for the tested training commands.
 
 ## Annotated games
 
@@ -18,7 +18,7 @@ For 1,005 of these games we also recorded Chess.com's own review: **77,696 moves
 
 ## Training and evaluation
 
-Mute Exchange was trained on **33,037 candidate moves** and tested on **337 Witty_Alien games** held out from training. [Methods](../studies/brilliant-exchange-2026-11-22/METHODS.md) give the split, the two label references and the limits. The paragraphs below describe the previous study, whose games and gallery labels this one reuses.
+Mute Exchange v8 was trained on **33,037 candidate moves** and tested on **337 Witty_Alien games** held out from training. [Methods](../studies/brilliant-exchange-2026-11-22/METHODS.md) give the split, the two label references and the limits. The paragraphs below describe the previous study, whose games and gallery labels this one reuses.
 
 ## Training and evaluation of the previous study
 
